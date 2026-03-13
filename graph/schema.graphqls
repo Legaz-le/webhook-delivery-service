@@ -1,0 +1,37 @@
+# GraphQL schema example
+#
+# https://gqlgen.com/getting-started/
+
+type Endpoint {
+      id: ID!
+      name: String!
+      url: String!
+      isActive: Boolean!
+  }
+
+  type Event {
+      id: ID!
+      type: String!
+      status: String!
+      createdAt: String!
+      attempts: [Attempt!]!
+  }
+
+  type Attempt {
+      id: ID!
+      status: String!
+      responseCode: Int!
+      attemptNumber: Int!
+      createdAt: String!
+  }
+
+  type Query {
+      endpoints: [Endpoint!]!
+      events: [Event!]!
+      event(id: ID!): Event
+  }
+
+  type Mutation {
+      createEndpoint(name: String!, url: String!): Endpoint!
+      deleteEndpoint(id: ID!): Boolean!
+  }
